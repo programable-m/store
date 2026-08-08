@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback';
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback';
+  --font-arabic: 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback';
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-brand: var(--brand);
+  --color-brand-alt: var(--brand-alt);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #0b0b12;
+
+  --card: #ffffff;
+  --card-foreground: #0b0b12;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b12;
+
+  /* deep purple */
+  --brand: #6a0dad;
+  /* electric blue */
+  --brand-alt: #007bff;
+
+  --primary: #6a0dad;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f5f4f8;
+  --secondary-foreground: #0b0b12;
+
+  --muted: #f5f4f8;
+  --muted-foreground: #6b6a78;
+
+  --accent: #007bff;
+  --accent-foreground: #ffffff;
+
+  --ink: #0b0b12;
+  --ink-foreground: #f3f2f7;
+
+  --destructive: #d1293d;
+  --border: #e7e5ee;
+  --input: #e0dee8;
+  --ring: #6a0dad;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-synthesis-weight: none;
+  }
+}
+
+@utility brand-gradient {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-alt) 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-alt) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
